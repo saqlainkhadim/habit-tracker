@@ -39,6 +39,9 @@ div#habits>div>div:first-child {
   align-items: center;
   cursor: pointer;
 }
+.checkbox.today {
+  background-color: #BFDDF0;
+}
 
 .checkbox>input {
   width: 1.2rem;
