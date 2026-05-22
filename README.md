@@ -1,16 +1,54 @@
-# React + Vite
+# Habit Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple weekly habit tracker built as a test submission for Dev Weekends.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Track a fixed list of daily habits across the current week (Sun–Sat)
+- Check off habits for **today only** — past and future days are locked
+- Per-habit streak counter with a 🔥 badge once you've checked in at least once
+- State persists in `localStorage`, so refreshing the page keeps your progress
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Vite](https://vitejs.dev/) 8
+- [React](https://react.dev/) 19
+- [Tailwind CSS](https://tailwindcss.com/) 4 (via `@tailwindcss/vite`)
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requires Node.js 18+.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints in your terminal (usually http://localhost:5173).
+
+## Available scripts
+
+| Script            | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the Vite dev server            |
+| `npm run build`   | Build the production bundle          |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint`    | Run ESLint                           |
+
+## Project structure
+
+```
+src/
+├── App.jsx              # Habit list + weekly grid header
+├── component/
+│   └── Row.jsx          # Single habit row: checkboxes + streak
+└── main.jsx             # React entry point
+```
+
+The habit list is currently hardcoded in [src/App.jsx](src/App.jsx#L10-L15) — edit the `habits` array to change it.
+
+## Known limitations
+
+- Not responsive on mobile / small screens
+- Habits are hardcoded — there's no UI to add, edit, or remove them
+- Streak count is a total of all checked days, not a true consecutive-day streak
